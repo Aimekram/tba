@@ -114,6 +114,19 @@ describe('event + lineup + confirm', () => {
   it('a lineup needs at least one act', () =>
     expectRejectedAt(fm.tba.lineup.main, { ...lineup, artists: [] }, ['artists']))
 
+  it('a festival lineup can give the event kind, stages and set times', () =>
+    expectValid(fm.tba.lineup.main, {
+      ...lineup,
+      kind: 'festival',
+      artists: [
+        { artist: { name: 'Example Band', did: BAND_DID }, role: 'headliner', stage: 'Main Stage', startsAt: '2027-07-03T21:30:00+02:00' },
+        { artist: { name: 'Unclaimed Openers' }, role: 'opener', stage: 'Tent', startsAt: '2027-07-03T18:00:00+02:00' },
+      ],
+    }))
+
+  it('a set time must be a full datetime', () =>
+    expectRejectedAt(fm.tba.lineup.main, { ...lineup, artists: [{ ...lineup.artists[0], startsAt: '21:30' }] }, ['artists', 0, 'startsAt']))
+
   it('a lineup points at the event by plain URI, not a version-pinned strongRef', () =>
     expectRejectedAt(fm.tba.lineup.main, { ...lineup, subject: { uri: EVENT_URI, cid: EVENT_CID } }, ['subject']))
 
