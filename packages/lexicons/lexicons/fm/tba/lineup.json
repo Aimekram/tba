@@ -22,6 +22,12 @@
             "maxLength": 30,
             "items": { "type": "ref", "ref": "#lineupEntry" }
           },
+          "kind": {
+            "type": "string",
+            "description": "What sort of music event this is. Optional; most gigs are 'concert'. Same values as app.rocksky.event.music#kind, so the two records map one to one.",
+            "maxLength": 64,
+            "knownValues": ["concert", "festival", "club-night", "dj-set", "livestream", "release-party", "listening-party"]
+          },
           "genres": {
             "type": "array",
             "description": "Optional override. Normally a gig's genres are derived from its artists' genres; set this only when the lineup has bands with unknown genres. Same vocabulary as fm.tba.artist#genres.",
@@ -45,8 +51,20 @@
         "artist": { "type": "ref", "ref": "fm.tba.defs#artistRef" },
         "role": {
           "type": "string",
+          "description": "Billing. Same values as app.rocksky.event.music#artist role.",
           "maxLength": 64,
-          "knownValues": ["headliner", "support", "special-guest"]
+          "knownValues": ["headliner", "support", "opener", "dj", "special-guest", "performer"]
+        },
+        "stage": {
+          "type": "string",
+          "description": "The stage this act plays, for festivals and multi-room venues, e.g. 'Main Stage'. Omit at single-stage gigs.",
+          "maxLength": 640,
+          "maxGraphemes": 64
+        },
+        "startsAt": {
+          "type": "string",
+          "format": "datetime",
+          "description": "When this act's set starts. Optional: set times are often announced only near the date."
         }
       }
     }
