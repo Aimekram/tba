@@ -22,8 +22,8 @@
     "@atproto/lex": "0.8.4"
   },
   "devDependencies": {
-    "prettier": "^3.10.1",
-    "typescript": "^7.0.2",
-    "vitest": "^5.1.1"
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
   }
 }

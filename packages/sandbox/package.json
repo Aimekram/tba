@@ -9,14 +9,14 @@
     "typecheck": "tsc -p ."
   },
   "dependencies": {
-    "@atproto/dev-env": "0.7.19",
+    "@atproto/dev-env": "0.10.2",
     "@atproto/lex": "0.8.4",
     "@atproto/lex-password-session": "0.4.1",
     "@tba/lexicons": "workspace:*"
   },
   "devDependencies": {
     "@atproto/syntax": "0.8.0",
-    "typescript": "^7.0.2",
-    "vitest": "^5.1.1"
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
   }
 }
