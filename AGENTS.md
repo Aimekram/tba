@@ -26,6 +26,7 @@ TBA: a chronological, algorithm-free music-scene app (bands, releases, gigs) on 
 - Never order by `createdAt` or use it for "latest wins": the writer sets it. Use `sortAt` (earlier of `createdAt` and index time) or commit order.
 - Genres must pass `isKnownGenre`; release dates must pass `parseReleaseDate`. Lexicons can't enforce either.
 - Deletes remove data from the index, not hide it. Don't index fans. Private data stays server-side and is exportable and deletable by its owner.
+- Upgrade the `@atproto/lex*` packages together. If they resolve to different `lex-schema` versions, our lexicons stop type-checking against `lex-server`.
 - Credit MusicBrainz wherever its data is shown.
 
 ## Decisions are revisable
